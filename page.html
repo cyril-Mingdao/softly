@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  輕聲互動遊戲 — 台語教學網頁
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  【引用來源】
+  網頁中使用之圖片蒐集自網路，著作權屬各原權利人，僅限於教學使用。
+  臺羅發音播放引用 oikasu 製作之 snd.js（https://oikasu1.github.io/snd/），程式與音檔著作權屬原作者；
+  其中部分音檔取自中華民國教育部《臺灣台語常用詞辭典》。
+  臺羅字型使用「豆腐烏 Tauhu Oo」（https://tauhu.tw/），依 SIL Open Font License 1.1 授權。
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+-->
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="詹宗龍（臺中明道中學）">
+    <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>輕聲</title>
+    <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+    <script src="https://oikasu1.github.io/snd/snd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: tauhu-oo;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        body {
+            background: #000000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 960px;
+            height: 100%;
+            max-height: 90vh;
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .slide-container {
+                max-height: 95vh;
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .slide-container {
+                max-height: 98vh;
+            }
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .question-box {
+            background: #000000;
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            min-height: 100px;
+            max-height: 30vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: slideDown 0.6s ease;
+            border: 3px solid #FFFFFF;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .question-box {
+                padding: 15px 20px;
+                margin-bottom: 15px;
+                min-height: 80px;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .question-box {
+                padding: 10px 15px;
+                margin-bottom: 10px;
+                min-height: 60px;
+                max-height: 20vh;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .question-text {
+            font-size: clamp(24px, 4vw, 50px);
+            color: #FFFFFF;
+            line-height: 1.5;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.3);
+        }
+
+        .question-text::first-line {
+            color: #FFFFFF;
+        }
+
+        /* 讓底線顯示為紅色 */
+        .red-underline {
+            color: #FF0000;
+        }
+
+        @media (orientation: portrait) {
+            .question-text {
+                font-size: clamp(20px, 5vw, 40px);
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .question-text {
+                font-size: clamp(18px, 4.5vw, 32px);
+                line-height: 1.3;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .options-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            animation: fadeInUp 0.8s ease 0.3s both;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        @media (orientation: portrait) {
+            .options-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .options-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .options-container {
+                gap: 10px;
+            }
+        }
+
+        .middle-image {
+            width: clamp(60px, 12vw, 120px);
+            height: clamp(60px, 12vw, 120px);
+            flex-shrink: 0;
+        }
+
+        @media (orientation: portrait) {
+            .middle-image {
+                width: clamp(50px, 15vw, 80px);
+                height: clamp(50px, 15vw, 80px);
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .middle-image {
+                width: clamp(40px, 10vw, 60px);
+                height: clamp(40px, 10vw, 60px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .option {
+            background: #FFFFFF;
+            border: 4px solid #000000;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: clamp(200px, 30vw, 280px);
+            max-width: 90vw;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        @media (orientation: portrait) {
+            .option {
+                min-width: 70vw;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .option {
+                padding: 15px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .option {
+                padding: 10px;
+                min-width: 65vw;
+            }
+        }
+
+        .option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: #FF0000;
+        }
+
+        .option.clicked {
+            background: #FFD700;
+            border-color: #FF0000;
+            animation: clickedAnim 0.6s ease;
+        }
+
+        @keyframes clickedAnim {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .option-label {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: clamp(20px, 3.5vw, 28px);
+            font-weight: bold;
+            color: #FF0000;
+        }
+
+        @media (orientation: portrait) {
+            .option-label {
+                font-size: clamp(18px, 4vw, 24px);
+                top: 6px;
+                left: 6px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .option-label {
+                font-size: clamp(16px, 3.5vw, 20px);
+                top: 5px;
+                left: 5px;
+            }
+        }
+
+        .option-title {
+            font-size: clamp(28px, 4vw, 42px);
+            color: #000000;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        @media (orientation: portrait) {
+            .option-title {
+                font-size: clamp(24px, 5vw, 36px);
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .option-title {
+                font-size: clamp(20px, 4.5vw, 30px);
+                margin-bottom: 5px;
+            }
+        }
+
+        .option.clicked .option-title {
+            color: #000000;
+        }
+
+        .option-subtitle {
+            font-size: clamp(24px, 3.5vw, 36px);
+            color: #333333;
+        }
+
+        @media (orientation: portrait) {
+            .option-subtitle {
+                font-size: clamp(20px, 4.5vw, 32px);
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .option-subtitle {
+                font-size: clamp(18px, 4vw, 26px);
+            }
+        }
+
+        .option.clicked .option-subtitle {
+            color: #333333;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        @media (orientation: portrait) {
+            .nav-buttons {
+                bottom: 10px;
+                gap: 15px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .nav-buttons {
+                bottom: 8px;
+                gap: 10px;
+            }
+        }
+
+        .nav-btn {
+            background: #000000;
+            color: #FFFFFF;
+            border: 3px solid #FFFFFF;
+            padding: 12px 30px;
+            font-size: clamp(18px, 2.5vw, 24px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+            font-family: tauhu-oo;
+            font-weight: bold;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        @media (orientation: portrait) {
+            .nav-btn {
+                padding: 10px 25px;
+                font-size: clamp(16px, 3vw, 20px);
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .nav-btn {
+                padding: 8px 20px;
+                font-size: clamp(14px, 2.5vw, 18px);
+            }
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+            background: #FF0000;
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #000000;
+            border: 2px solid #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: #FFFFFF;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        @media (orientation: portrait) {
+            .page-indicator {
+                font-size: clamp(14px, 3vw, 18px);
+                padding: 6px 12px;
+                top: 8px;
+                right: 10px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .page-indicator {
+                font-size: clamp(12px, 2.5vw, 16px);
+                padding: 5px 10px;
+                top: 5px;
+                right: 8px;
+            }
+        }
+
+        .author-info {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            background: transparent;
+            padding: 8px 16px;
+            font-size: clamp(14px, 2vw, 18px);
+            color: #000000;
+            font-weight: bold;
+            line-height: 1.3;
+            text-decoration: underline;
+            text-decoration-color: #FF0000;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 2px;
+        }
+
+        @media (orientation: portrait) {
+            .author-info {
+                font-size: clamp(12px, 2.5vw, 16px);
+                padding: 6px 12px;
+                top: 8px;
+                left: 10px;
+                text-decoration-thickness: 2px;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .author-info {
+                font-size: clamp(10px, 2vw, 14px);
+                padding: 5px 10px;
+                top: 5px;
+                left: 8px;
+                text-decoration-thickness: 2px;
+            }
+        }
+    </style>
+<!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide="1">
+            <div class="page-indicator">1/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text"><span class="red-underline">_____</span>的天氣真<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">熱--人</div>
+                    <div class="option-subtitle">jua̍h--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">熱人</div>
+                    <div class="option-subtitle">jua̍h-lâng</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide="2">
+            <div class="page-indicator">2/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">你敢知影<span class="red-underline">_____</span>佮<span class="red-underline">_____</span>精差佇佗</div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">啉--一杯</div>
+                    <div class="option-subtitle">lim--tsi̍t-pue</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">啉一杯</div>
+                    <div class="option-subtitle">lim-tsi̍t-pue</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 3 -->
+        <div class="slide" data-slide="3">
+            <div class="page-indicator">3/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">你到底欲<span class="red-underline">_____</span>，若無別搭會<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">買--無</div>
+                    <div class="option-subtitle">bé--bô</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">買無</div>
+                    <div class="option-subtitle">bé-bô</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 4 -->
+        <div class="slide" data-slide="4">
+            <div class="page-indicator">4/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">彼个<span class="red-underline">_____</span>，磕袂著就<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">怪--人</div>
+                    <div class="option-subtitle">kuài--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">怪人</div>
+                    <div class="option-subtitle">kuài-lâng</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 5 -->
+        <div class="slide" data-slide="5">
+            <div class="page-indicator">5/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">冤枉--喔，<span class="red-underline">_____</span>--啦，到底是<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">有影--無</div>
+                    <div class="option-subtitle">ū-iánn--bô</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">有影無</div>
+                    <div class="option-subtitle">ū-iánn-bô</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 6 -->
+        <div class="slide" data-slide="6">
+            <div class="page-indicator">6/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text"><span class="red-underline">_____</span>的代誌，咱<span class="red-underline">_____</span>才閣講</div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">後--日</div>
+                    <div class="option-subtitle">āu--ji̍t</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">後日</div>
+                    <div class="option-subtitle">āu-ji̍t</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 7 -->
+        <div class="slide" data-slide="7">
+            <div class="page-indicator">7/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">你遮爾<span class="red-underline">_____</span>莫怪會予伊<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">驚--死</div>
+                    <div class="option-subtitle">kiann--sí</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">驚死</div>
+                    <div class="option-subtitle">kiann-sí</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 8 -->
+        <div class="slide" data-slide="8">
+            <div class="page-indicator">8/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">昨昏我<span class="red-underline">_____</span>我的機會就<span class="red-underline">_____</span>--矣</div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">無--去</div>
+                    <div class="option-subtitle">bô--khì</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">無去</div>
+                    <div class="option-subtitle">bô-khì</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 9 -->
+        <div class="slide" data-slide="9">
+            <div class="page-indicator">9/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">王--的<span class="red-underline">_____</span>誠好𪜶查某囝已經<span class="red-underline">_____</span>--矣</div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">做--人</div>
+                    <div class="option-subtitle">tsò--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">做人</div>
+                    <div class="option-subtitle">tsò-lâng</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 10 -->
+        <div class="slide" data-slide="10">
+            <div class="page-indicator">10/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">彼个<span class="red-underline">_____</span>干焦會曉<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">歹--人</div>
+                    <div class="option-subtitle">pháinn--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">歹人</div>
+                    <div class="option-subtitle">pháinn-lâng</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 11 -->
+        <div class="slide" data-slide="11">
+            <div class="page-indicator">11/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">彼種<span class="red-underline">_____</span>的物件真正有夠<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">驚--人</div>
+                    <div class="option-subtitle">kiann--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">驚人</div>
+                    <div class="option-subtitle">kiann-lâng</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 12 -->
+        <div class="slide" data-slide="12">
+            <div class="page-indicator">12/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">話攏予你講<span class="red-underline">_____</span>--矣，全是你的意見<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">--了了</div>
+                    <div class="option-subtitle">--liáu-liáu</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">了了</div>
+                    <div class="option-subtitle">liáu-liáu</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 13 -->
+        <div class="slide" data-slide="13">
+            <div class="page-indicator">13/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text"><span class="red-underline">_____</span>的天氣真<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">寒--人</div>
+                    <div class="option-subtitle">kuânn--lâng</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">寒人</div>
+                    <div class="option-subtitle">kuânn-lâng</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 14 -->
+        <div class="slide" data-slide="14">
+            <div class="page-indicator">14/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">吳<span class="red-underline">_____</span>是這个庄頭唯一的<span class="red-underline">_____</span></div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">--先生</div>
+                    <div class="option-subtitle">--sian-sènn</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">先生</div>
+                    <div class="option-subtitle">sian-senn</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 15 -->
+        <div class="slide" data-slide="15">
+            <div class="page-indicator">15/15</div>
+            <div class="author-info">臺中明道中學 詹宗龍 製作</div>
+            <div class="question-box">
+                <div class="question-text">你敢知影買<span class="red-underline">_____</span>佮買<span class="red-underline">_____</span>精差佇佗</div>
+            </div>
+            <div class="options-container">
+                <div class="option">
+                    <div class="option-label">A</div>
+                    <div class="option-title">兩--斤</div>
+                    <div class="option-subtitle">nn̄g--kin</div>
+                </div>
+                <img src="img/option-subtitle.png" alt="或" class="middle-image">
+                <div class="option">
+                    <div class="option-label">B</div>
+                    <div class="option-title">兩斤</div>
+                    <div class="option-subtitle">nn̄g-kin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">上一頁</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">下一頁</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 15;
+
+        // 禁止右鍵菜單
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // 禁止選取文字（額外保護）
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            slides[currentSlide - 1].classList.add('active');
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'PageUp' || e.key === 'PageDown') e.preventDefault();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/option-subtitle.png"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
+</body>
+</html>

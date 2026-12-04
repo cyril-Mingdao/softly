@@ -507,9 +507,9 @@
         .tbtns .qi { width: 55%; height: 55%; color: currentColor; }
         .tbtns button:hover, .tbtns button:focus-visible { background: #FF0000; outline: none; }
         #tqrf .ex { display: none; } #tqrf.on .en { display: none; } #tqrf.on .ex { display: inline; }
-        .page-indicator { right: calc(15px + 2 * var(--tb) + var(--tg) + 8px) !important; }
-        @media (orientation: portrait) { :root { --tb: 34px; } .tbtns { top: 8px; right: 10px; } .page-indicator { right: calc(10px + 2 * var(--tb) + var(--tg) + 6px) !important; } }
-        @media (max-height: 700px) and (orientation: portrait) { :root { --tb: 30px; } .tbtns { top: 5px; right: 8px; } .page-indicator { right: calc(8px + 2 * var(--tb) + var(--tg) + 6px) !important; } }
+        .page-indicator { right: calc(15px + 3 * var(--tb) + 2 * var(--tg) + 8px) !important; }
+        @media (orientation: portrait) { :root { --tb: 34px; } .tbtns { top: 8px; right: 10px; } .page-indicator { right: calc(10px + 3 * var(--tb) + 2 * var(--tg) + 6px) !important; } }
+        @media (max-height: 700px) and (orientation: portrait) { :root { --tb: 30px; } .tbtns { top: 5px; right: 8px; } .page-indicator { right: calc(8px + 3 * var(--tb) + 2 * var(--tg) + 6px) !important; } }
         body { padding-bottom: 26px !important; }
         .nav-buttons { bottom: 24px !important; }
         .foot { position: fixed; left: 0; right: 0; bottom: 0; height: 22px; line-height: 22px; text-align: center; font-size: 12px; color: #aaa; background: #000; white-space: nowrap; z-index: 999; pointer-events: none; }
@@ -526,7 +526,7 @@
 </head>
 <body>
     <div class="slide-container">
-        <div class="tbtns"><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button>
+        <div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button>
 <button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button></div>
         <!-- Slide 1 -->
         <div class="slide active" data-slide="1">
